@@ -287,6 +287,14 @@ This feature requires the following lock related catalog properties:
 1. Set `lock-impl` as `org.apache.iceberg.aws.dynamodb.DynamoDbLockManager`.
 2. Set `lock.table` as the DynamoDB table name you would like to use. If the lock table with the given name does not exist in DynamoDB, a new table is created with billing mode set as [pay-per-request](https://aws.amazon.com/blogs/aws/amazon-dynamodb-on-demand-no-capacity-planning-and-pay-per-request-pricing).
 
+When using `HadoopTables` directly, configure lock properties in Hadoop configuration with the
+`iceberg.tables.hadoop.` prefix:
+
+```properties
+iceberg.tables.hadoop.lock-impl=org.apache.iceberg.aws.dynamodb.DynamoDbLockManager
+iceberg.tables.hadoop.lock.table=my-lock-table
+```
+
 Other lock related catalog properties can also be used to adjust locking behaviors such as heartbeat interval.
 For more details, please refer to [Lock catalog properties](configuration.md#lock-catalog-properties).
 

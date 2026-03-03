@@ -214,6 +214,9 @@ Here are the catalog properties related to locking. They are used by some catalo
 | lock.heartbeat-interval-ms        | 3000 (3 s)         | the interval to wait between each heartbeat after acquiring a lock  |
 | lock.heartbeat-timeout-ms         | 15000 (15 s)       | the maximum time without a heartbeat to consider a lock expired  |
 
+When using `HadoopTables` directly, provide these lock properties through Hadoop configuration with
+the `iceberg.tables.hadoop.` prefix (for example, `iceberg.tables.hadoop.lock-impl`).
+
 ## Hadoop configuration
 
 The following properties from the Hadoop configuration are used by the Hive Metastore connector.
